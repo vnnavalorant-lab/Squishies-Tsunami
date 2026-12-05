@@ -10,5 +10,6 @@
   "item.squishytsunami.blue_squishy_tsunami_bucket": "Balde de Tsunami Squishy Azul",
   "block.squishytsunami.rainbow_squishy_tsunami": "Tsunami Squishy Arco-Íris",
   "fluid.squishytsunami.rainbow_squishy_tsunami": "Tsunami Squishy Arco-Íris",
-  "item.squishytsunami.rainbow_squishy_tsunami_bucket": "Balde de Tsunami Squishy Arco-Íris"
+  "item.squishytsunami.rainbow_squishy_tsunami_bucket": "Balde de Tsunami Squishy Arco-Íris",
+  "death.attack.squishy_tsunami": "%1$s foi levado por um tsunami squishy"
 }

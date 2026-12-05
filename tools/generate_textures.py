@@ -197,6 +197,8 @@ def main():
         pt[f"block.{MODID}.{name}"] = f"Tsunami Squishy {NAMES_PT[key]}"
         pt[f"fluid.{MODID}.{name}"] = f"Tsunami Squishy {NAMES_PT[key]}"
         pt[f"item.{MODID}.{name}_bucket"] = f"Balde de Tsunami Squishy {NAMES_PT[key]}"
+    en["death.attack.squishy_tsunami"] = "%1$s was swept away by a squishy tsunami"
+    pt["death.attack.squishy_tsunami"] = "%1$s foi levado por um tsunami squishy"
     write_json(f"{ROOT}/lang/en_us.json", en)
     write_json(f"{ROOT}/lang/pt_br.json", pt)
     import generate_models

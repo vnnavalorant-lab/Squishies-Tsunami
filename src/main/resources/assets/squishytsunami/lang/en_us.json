@@ -10,5 +10,6 @@
   "item.squishytsunami.blue_squishy_tsunami_bucket": "Blue Squishy Tsunami Bucket",
   "block.squishytsunami.rainbow_squishy_tsunami": "Rainbow Squishy Tsunami",
   "fluid.squishytsunami.rainbow_squishy_tsunami": "Rainbow Squishy Tsunami",
-  "item.squishytsunami.rainbow_squishy_tsunami_bucket": "Rainbow Squishy Tsunami Bucket"
+  "item.squishytsunami.rainbow_squishy_tsunami_bucket": "Rainbow Squishy Tsunami Bucket",
+  "death.attack.squishy_tsunami": "%1$s was swept away by a squishy tsunami"
 }

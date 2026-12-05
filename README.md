@@ -15,6 +15,28 @@ Each has: source fluid, `_flowing` fluid, fluid block and `_bucket` (Tools & Uti
 - GitHub: push the repo; `.github/workflows/build.yml` builds it and uploads the jar as an artifact.
 - Local: Gradle 8.8 + JDK 17, then `gradle build` (jar in `build/libs/`).
 
+## Summoning tsunamis (op level 2)
+```
+/squishytsunami summon <pink|yellow|blue|rainbow> [targets] [width] [height]
+/squishytsunami wave   <pink|yellow|blue|rainbow> [width] [height] [distance]
+/squishytsunami stop
+```
+- `summon`: **4 waves are born 20 blocks away from the player, one from each direction (N/E/S/W)**,
+  roll toward the player, pass over the spot (10 more blocks) and then dissolve. Without `targets` it
+  hits whoever runs the command; with `targets` use a selector, e.g. `/squishytsunami summon rainbow @a`.
+  Defaults: 17 wide, 7 tall.
+- Each wave hurts an unsheltered player **once** (6 damage = 3 hearts, custom death message) and sweeps them along.
+  **Sheltered = a solid block above the head** (up to a bit over the wave height): sheltered players are not hurt
+  and not pushed.
+- Walls stop the wave: solid blocks are never destroyed and cast a "shadow" at their height (a tall wave still
+  rolls over low walls). A sealed house stays dry.
+- `wave`: a single wave 2 blocks in front of you, rolling away in the direction you face (for tests/builds).
+- `stop`: stops every wave and removes its fluid.
+
+Tuning constants are at the top of `TsunamiCommands.java` (speed, spawn distance, overshoot, default size) and
+`TsunamiWave.java` (damage, wave profile, push strength). The wave is anchored to the Y of the player when it
+spawns and lives in memory only (cleaned up on normal server stop).
+
 ## Test in game
 `/setblock ~ ~ ~ squishytsunami:pink_squishy_tsunami`
 

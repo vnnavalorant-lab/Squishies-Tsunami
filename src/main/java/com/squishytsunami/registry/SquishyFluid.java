@@ -20,6 +20,7 @@ import org.joml.Vector3f;
 /** Bundles fluid type + source + flowing + block + bucket for one tsunami color. */
 public class SquishyFluid {
     public final String name;
+    public final String key;
     public RegistryObject<FluidType> type;
     public RegistryObject<FlowingFluid> source;
     public RegistryObject<FlowingFluid> flowing;
@@ -29,6 +30,7 @@ public class SquishyFluid {
 
     /** @param key texture key, e.g. "pink" (textures: block/pink_still, block/pink_flow, misc/pink_underwater) */
     public SquishyFluid(String key, Vector3f fog) {
+        this.key = key;
         this.name = key + "_squishy_tsunami";
 
         ResourceLocation still = new ResourceLocation(SquishyTsunamiMod.MODID, "block/" + key + "_still");

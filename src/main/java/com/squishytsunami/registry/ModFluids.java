@@ -35,6 +35,19 @@ public class ModFluids {
         return f;
     }
 
+    public static SquishyFluid byKey(String key) {
+        for (SquishyFluid f : ALL) {
+            if (f.key.equals(key)) return f;
+        }
+        return null;
+    }
+
+    public static List<String> keys() {
+        List<String> out = new ArrayList<>();
+        for (SquishyFluid f : ALL) out.add(f.key);
+        return out;
+    }
+
     public static void register(IEventBus bus) {
         FLUID_TYPES.register(bus);
         FLUIDS.register(bus);
