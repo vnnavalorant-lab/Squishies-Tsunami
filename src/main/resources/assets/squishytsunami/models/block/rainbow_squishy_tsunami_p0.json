@@ -1,6 +1,5 @@
 {
  "ambientocclusion": false,
- "render_type": "minecraft:cutout",
  "textures": {
   "t": "squishytsunami:block/squishy_dumpling_0",
   "particle": "squishytsunami:block/rainbow_still"

@@ -164,11 +164,11 @@ def main():
         write_json(f"{MODELS}/{name}.json", {"textures": {"particle": f"{MODID}:block/{key}_still"}})
         model_names = []
         for i, pose in enumerate(POSES):
-            els, tex, rtype = build_shape(key, i)
+            els, tex, _rtype = build_shape(key, i)
             tex = {k: f"{MODID}:block/{v}" for k, v in tex.items()}
             tex["particle"] = f"{MODID}:block/{key}_still"
             write_json(f"{MODELS}/{name}_p{i}.json", {
-                "ambientocclusion": False, "render_type": rtype,
+                "ambientocclusion": False,
                 "textures": tex, "elements": apply_pose(els, pose)})
             model_names.append(f"{MODID}:block/{name}_p{i}")
         variants = {}

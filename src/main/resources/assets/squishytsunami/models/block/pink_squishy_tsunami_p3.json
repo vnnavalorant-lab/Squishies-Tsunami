@@ -1,6 +1,5 @@
 {
  "ambientocclusion": false,
- "render_type": "minecraft:translucent",
  "textures": {
   "body": "squishytsunami:block/squishy_paw_jelly",
   "pad": "squishytsunami:block/squishy_paw_pad",

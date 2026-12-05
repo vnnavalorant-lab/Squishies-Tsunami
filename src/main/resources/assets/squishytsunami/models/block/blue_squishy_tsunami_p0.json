@@ -1,6 +1,5 @@
 {
  "ambientocclusion": false,
- "render_type": "minecraft:translucent",
  "textures": {
   "t": "squishytsunami:block/squishy_cube",
   "particle": "squishytsunami:block/blue_still"

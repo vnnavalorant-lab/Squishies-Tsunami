@@ -148,7 +148,7 @@ public class TsunamiWave {
             }
             BlockPos p = BlockPos.of(l);
             if (!level.hasChunkAt(p)) continue; // retry on a later step
-            if (level.getBlockState(p).is(fluid.block.get())) {
+            if (level.getBlockState(p).is(fluid.block)) {
                 level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
             }
             it.remove();
@@ -161,8 +161,8 @@ public class TsunamiWave {
             if (!level.hasChunkAt(p)) continue;
             if (shadowed(c.i(), c.y(), c.s())) continue;
             BlockState s = level.getBlockState(p);
-            if (s.isAir() || s.canBeReplaced() || s.is(fluid.block.get())) {
-                level.setBlock(p, fluid.block.get().defaultBlockState(), 3);
+            if (s.isAir() || s.canBeReplaced() || s.is(fluid.block)) {
+                level.setBlock(p, fluid.block.defaultBlockState(), 3);
                 placed.add(c.pos());
             }
         }
@@ -225,7 +225,7 @@ public class TsunamiWave {
         for (long l : placed) {
             if (WaveManager.claimedByOther(l, this)) continue;
             BlockPos p = BlockPos.of(l);
-            if (level.hasChunkAt(p) && level.getBlockState(p).is(fluid.block.get())) {
+            if (level.hasChunkAt(p) && level.getBlockState(p).is(fluid.block)) {
                 level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
             }
         }

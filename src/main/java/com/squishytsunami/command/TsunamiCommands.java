@@ -1,16 +1,19 @@
 package com.squishytsunami.command;
 
+import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import com.squishytsunami.SquishyTsunamiMod;
 import com.squishytsunami.registry.ModFluids;
 import com.squishytsunami.registry.SquishyFluid;
 import com.squishytsunami.wave.TsunamiWave;
 import com.squishytsunami.wave.WaveManager;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -20,11 +23,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import java.util.Collection;
 import java.util.List;
@@ -38,7 +36,6 @@ import java.util.List;
  * /squishytsunami stop
  *     Stops all waves and removes their fluid.
  */
-@Mod.EventBusSubscriber(modid = SquishyTsunamiMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class TsunamiCommands {
     /** Ticks per block the wave advances (5 = 4 blocks/second, so ~5 s from spawn to player). */
     private static final int TICKS_PER_STEP = 5;
@@ -52,8 +49,14 @@ public class TsunamiCommands {
     private static final SuggestionProvider<CommandSourceStack> COLORS =
             (ctx, builder) -> SharedSuggestionProvider.suggest(ModFluids.keys(), builder);
 
-    @SubscribeEvent
-    public static void onRegisterCommands(RegisterCommandsEvent event) {
+    /** Call once from the mod initializer. */
+    public static void register() {
+        CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> registerCommands(dispatcher));
+        ServerTickEvents.END_SERVER_TICK.register(server -> WaveManager.tick());
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> WaveManager.stopAll());
+    }
+
+    private static void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("squishytsunami")
                 .requires(src -> src.hasPermission(2));
 
@@ -91,7 +94,7 @@ public class TsunamiCommands {
             return n;
         }));
 
-        event.getDispatcher().register(root);
+        dispatcher.register(root);
     }
 
     private static SquishyFluid color(CommandContext<CommandSourceStack> ctx) {
@@ -135,17 +138,5 @@ public class TsunamiCommands {
         WaveManager.add(new TsunamiWave(src.getLevel(), origin, dir, f, width, height, distance, TICKS_PER_STEP));
         src.sendSuccess(() -> Component.literal("A " + f.key + " squishy tsunami rolls " + dir.getName() + "!"), true);
         return 1;
-    }
-
-    @SubscribeEvent
-    public static void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase == TickEvent.Phase.END) {
-            WaveManager.tick();
-        }
-    }
-
-    @SubscribeEvent
-    public static void onServerStopping(ServerStoppingEvent event) {
-        WaveManager.stopAll();
     }
 }
