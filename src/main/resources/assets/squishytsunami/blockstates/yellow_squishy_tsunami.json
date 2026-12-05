@@ -1,6 +1,6 @@
 {
  "variants": {
-  "level=0": [
+  "level=0,plain=false": [
    {
     "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
    },
@@ -92,206 +92,230 @@
     "y": 270
    }
   ],
-  "level=1": [
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
-    "y": 90
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
-    "y": 180
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
-    "y": 270
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
-    "y": 90
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
-    "y": 180
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
-    "y": 270
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
-    "y": 90
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
-    "y": 180
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
-    "y": 270
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
-    "y": 90
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
-    "y": 180
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
-    "y": 270
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
-    "y": 90
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
-    "y": 180
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
-    "y": 270
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
-    "y": 90
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
-    "y": 180
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
-    "y": 270
-   }
-  ],
-  "level=2": [
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
-    "y": 90
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
-    "y": 180
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
-    "y": 270
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
-    "y": 90
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
-    "y": 180
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
-    "y": 270
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
-    "y": 90
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
-    "y": 180
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
-    "y": 270
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
-    "y": 90
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
-    "y": 180
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
-    "y": 270
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
-    "y": 90
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
-    "y": 180
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
-    "y": 270
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
-    "y": 90
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
-    "y": 180
-   },
-   {
-    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
-    "y": 270
-   }
-  ],
-  "level=3": {
+  "level=0,plain=true": {
    "model": "squishytsunami:block/yellow_squishy_tsunami"
   },
-  "level=4": {
+  "level=1,plain=false": [
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 270
+   }
+  ],
+  "level=1,plain=true": {
    "model": "squishytsunami:block/yellow_squishy_tsunami"
   },
-  "level=5": {
+  "level=2,plain=false": [
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 270
+   }
+  ],
+  "level=2,plain=true": {
    "model": "squishytsunami:block/yellow_squishy_tsunami"
   },
-  "level=6": {
+  "level=3,plain=false": {
    "model": "squishytsunami:block/yellow_squishy_tsunami"
   },
-  "level=7": {
+  "level=3,plain=true": {
    "model": "squishytsunami:block/yellow_squishy_tsunami"
   },
-  "level=8": [
+  "level=4,plain=false": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=4,plain=true": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=5,plain=false": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=5,plain=true": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=6,plain=false": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=6,plain=true": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=7,plain=false": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=7,plain=true": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=8,plain=false": [
    {
     "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
    },
@@ -383,7 +407,10 @@
     "y": 270
    }
   ],
-  "level=9": [
+  "level=8,plain=true": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=9,plain=false": [
    {
     "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
    },
@@ -475,7 +502,10 @@
     "y": 270
    }
   ],
-  "level=10": [
+  "level=9,plain=true": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=10,plain=false": [
    {
     "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
    },
@@ -567,7 +597,10 @@
     "y": 270
    }
   ],
-  "level=11": [
+  "level=10,plain=true": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=11,plain=false": [
    {
     "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
    },
@@ -659,7 +692,10 @@
     "y": 270
    }
   ],
-  "level=12": [
+  "level=11,plain=true": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=12,plain=false": [
    {
     "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
    },
@@ -751,7 +787,10 @@
     "y": 270
    }
   ],
-  "level=13": [
+  "level=12,plain=true": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=13,plain=false": [
    {
     "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
    },
@@ -843,7 +882,10 @@
     "y": 270
    }
   ],
-  "level=14": [
+  "level=13,plain=true": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=14,plain=false": [
    {
     "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
    },
@@ -935,7 +977,10 @@
     "y": 270
    }
   ],
-  "level=15": [
+  "level=14,plain=true": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=15,plain=false": [
    {
     "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
    },
@@ -1026,6 +1071,9 @@
     "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
     "y": 270
    }
-  ]
+  ],
+  "level=15,plain=true": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  }
  }
 }

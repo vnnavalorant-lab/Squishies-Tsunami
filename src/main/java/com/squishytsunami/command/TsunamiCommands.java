@@ -28,23 +28,25 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * /squishytsunami summon <color> [targets] [width] [height]
- *     4 waves spawn 20 blocks away from each target, one from each direction (N/E/S/W),
- *     rush toward the player and then dissolve. Sheltered players (solid roof) are not hurt.
+ * /squishytsunami summon <color> [targets] [width] [height] [distance]
+ *     4 tsunamis are born 200 blocks away from each target, one from each direction (N/E/S/W),
+ *     50 blocks tall by default. They rush toward the player, flood the area around them for a
+ *     moment and then drain away fast. Waves never enter the shelter of a covered player.
  * /squishytsunami wave <color> [width] [height] [distance]
- *     One wave 2 blocks in front of you, rolling away in the direction you face.
+ *     One tsunami 2 blocks in front of you, rolling away in the direction you face (for tests).
  * /squishytsunami stop
  *     Stops all waves and removes their fluid.
  */
 public class TsunamiCommands {
-    /** Ticks per block the wave advances (5 = 4 blocks/second, so ~5 s from spawn to player). */
-    private static final int TICKS_PER_STEP = 5;
-    /** Distance from the player at which the 4 waves are born. */
-    private static final int SPAWN_DISTANCE = 20;
-    /** How many blocks past the player the waves keep rolling before dissolving. */
-    private static final int OVERSHOOT = 10;
-    private static final int DEFAULT_WIDTH = 17;
-    private static final int DEFAULT_HEIGHT = 7;
+    /** Ticks per block the wave advances (4 = 5 blocks/second, so ~40 s from 200 blocks away). */
+    private static final int TICKS_PER_STEP = 4;
+    /** Default distance from the player at which the 4 waves are born. */
+    private static final int SPAWN_DISTANCE = 200;
+    /** The waves stop this many blocks past the player: the area around the player gets flooded. */
+    private static final int OVERSHOOT = 8;
+    /** Default wave width (blocks along the wave front). Cost grows with width x height. */
+    private static final int DEFAULT_WIDTH = 40;
+    private static final int DEFAULT_HEIGHT = 50;
 
     private static final SuggestionProvider<CommandSourceStack> COLORS =
             (ctx, builder) -> SharedSuggestionProvider.suggest(ModFluids.keys(), builder);
@@ -63,27 +65,34 @@ public class TsunamiCommands {
         root.then(Commands.literal("summon")
                 .then(Commands.argument("color", StringArgumentType.word()).suggests(COLORS)
                         .executes(c -> summon(c, List.of(c.getSource().getPlayerOrException()),
-                                DEFAULT_WIDTH, DEFAULT_HEIGHT))
+                                DEFAULT_WIDTH, DEFAULT_HEIGHT, SPAWN_DISTANCE))
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .executes(c -> summon(c, EntityArgument.getPlayers(c, "targets"),
-                                        DEFAULT_WIDTH, DEFAULT_HEIGHT))
-                                .then(Commands.argument("width", IntegerArgumentType.integer(3, 64))
+                                        DEFAULT_WIDTH, DEFAULT_HEIGHT, SPAWN_DISTANCE))
+                                .then(Commands.argument("width", IntegerArgumentType.integer(3, 128))
                                         .executes(c -> summon(c, EntityArgument.getPlayers(c, "targets"),
-                                                IntegerArgumentType.getInteger(c, "width"), DEFAULT_HEIGHT))
-                                        .then(Commands.argument("height", IntegerArgumentType.integer(1, 32))
+                                                IntegerArgumentType.getInteger(c, "width"),
+                                                DEFAULT_HEIGHT, SPAWN_DISTANCE))
+                                        .then(Commands.argument("height", IntegerArgumentType.integer(1, 100))
                                                 .executes(c -> summon(c, EntityArgument.getPlayers(c, "targets"),
                                                         IntegerArgumentType.getInteger(c, "width"),
-                                                        IntegerArgumentType.getInteger(c, "height"))))))));
+                                                        IntegerArgumentType.getInteger(c, "height"),
+                                                        SPAWN_DISTANCE))
+                                                .then(Commands.argument("distance", IntegerArgumentType.integer(20, 400))
+                                                        .executes(c -> summon(c, EntityArgument.getPlayers(c, "targets"),
+                                                                IntegerArgumentType.getInteger(c, "width"),
+                                                                IntegerArgumentType.getInteger(c, "height"),
+                                                                IntegerArgumentType.getInteger(c, "distance")))))))));
 
         root.then(Commands.literal("wave")
                 .then(Commands.argument("color", StringArgumentType.word()).suggests(COLORS)
-                        .executes(c -> wave(c, 15, 6, 60))
-                        .then(Commands.argument("width", IntegerArgumentType.integer(1, 64))
-                                .executes(c -> wave(c, IntegerArgumentType.getInteger(c, "width"), 6, 60))
-                                .then(Commands.argument("height", IntegerArgumentType.integer(1, 32))
+                        .executes(c -> wave(c, DEFAULT_WIDTH, DEFAULT_HEIGHT, 150))
+                        .then(Commands.argument("width", IntegerArgumentType.integer(1, 128))
+                                .executes(c -> wave(c, IntegerArgumentType.getInteger(c, "width"), DEFAULT_HEIGHT, 150))
+                                .then(Commands.argument("height", IntegerArgumentType.integer(1, 100))
                                         .executes(c -> wave(c, IntegerArgumentType.getInteger(c, "width"),
-                                                IntegerArgumentType.getInteger(c, "height"), 60))
-                                        .then(Commands.argument("distance", IntegerArgumentType.integer(1, 256))
+                                                IntegerArgumentType.getInteger(c, "height"), 150))
+                                        .then(Commands.argument("distance", IntegerArgumentType.integer(1, 400))
                                                 .executes(c -> wave(c, IntegerArgumentType.getInteger(c, "width"),
                                                         IntegerArgumentType.getInteger(c, "height"),
                                                         IntegerArgumentType.getInteger(c, "distance"))))))));
@@ -108,7 +117,7 @@ public class TsunamiCommands {
     }
 
     private static int summon(CommandContext<CommandSourceStack> ctx, Collection<ServerPlayer> targets,
-                              int width, int height) throws CommandSyntaxException {
+                              int width, int height, int distance) throws CommandSyntaxException {
         SquishyFluid f = color(ctx);
         if (f == null) return 0;
         int count = 0;
@@ -116,9 +125,9 @@ public class TsunamiCommands {
             ServerLevel level = player.serverLevel();
             BlockPos base = player.blockPosition();
             for (Direction from : Direction.Plane.HORIZONTAL) {
-                BlockPos origin = base.relative(from, SPAWN_DISTANCE);
+                BlockPos origin = base.relative(from, distance);
                 WaveManager.add(new TsunamiWave(level, origin, from.getOpposite(), f, width, height,
-                        SPAWN_DISTANCE + OVERSHOOT + 1, TICKS_PER_STEP));
+                        distance + OVERSHOOT, TICKS_PER_STEP));
             }
             player.displayClientMessage(Component.literal("A squishy tsunami is coming from all sides! Find shelter!"), true);
             count++;

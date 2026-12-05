@@ -1,6 +1,7 @@
 package com.squishytsunami.fluid;
 
 import com.squishytsunami.registry.SquishyFluid;
+import com.squishytsunami.wave.WaveManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
@@ -63,6 +64,13 @@ public abstract class SquishyFlowingFluid extends FlowingFluid {
     @Override
     protected int getDropOff(LevelReader level) {
         return 2;
+    }
+
+    /** Tsunami wave cells are static: no spreading, no decay. */
+    @Override
+    public void tick(Level level, BlockPos pos, FluidState state) {
+        if (WaveManager.isWaveCell(pos.asLong())) return;
+        super.tick(level, pos, state);
     }
 
     @Override

@@ -33,25 +33,44 @@ Minecraft 1.20.1, Fabric Loader >= 0.15, Fabric API (0.92.2+1.20.1 or newer for 
 
 ## Summoning tsunamis (op level 2)
 ```
-/squishytsunami summon <pink|yellow|blue|rainbow> [targets] [width] [height]
+/squishytsunami summon <pink|yellow|blue|rainbow> [targets] [width] [height] [distance]
 /squishytsunami wave   <pink|yellow|blue|rainbow> [width] [height] [distance]
 /squishytsunami stop
 ```
-- `summon`: **4 waves are born 20 blocks away from the player, one from each direction (N/E/S/W)**,
-  roll toward the player, pass over the spot (10 more blocks) and then dissolve. Without `targets` it
-  hits whoever runs the command; with `targets` use a selector, e.g. `/squishytsunami summon rainbow @a`.
-  Defaults: 17 wide, 7 tall.
-- Each wave hurts an unsheltered player **once** (6 damage = 3 hearts, custom death message) and sweeps them along.
-  **Sheltered = a solid block above the head** (up to a bit over the wave height): sheltered players are not hurt
-  and not pushed.
-- Walls stop the wave: solid blocks are never destroyed and cast a "shadow" at their height (a tall wave still
-  rolls over low walls). A sealed house stays dry.
-- `wave`: a single wave 2 blocks in front of you, rolling away in the direction you face (for tests/builds).
+- `summon`: **4 tsunamis are born 200 blocks away from the player, one from each direction (N/E/S/W), 50 blocks
+  tall**, rush toward the player and stop 8 blocks past them. Defaults: 40 wide, 50 tall, 200 away (limits: width
+  3-128, height 1-100, distance 20-400). Without `targets` it hits whoever runs the command; with `targets` use a
+  selector, e.g. `/squishytsunami summon rainbow @a`.
+- **Shape:** steep, slightly concave front face; the crest curls forward over the front (thin tongue, hollow
+  underneath); long sloping back; ragged front edge and tapered sides. Each wave rises out of the ground when it
+  spawns. Side profile: see `tsunami-side-profile.png` in the delivery.
+- **Flood and drain:** when the waves reach their destination they stop and the area around the player stays
+  flooded for ~2.5 s (`HOLD_TICKS`), then the water level **drops from the top down, fast, as if drained**
+  (`DRAIN_ROWS_PER_TICK` = 2 layers per tick, about 2-3 s for a 50-block wave). Nothing is left behind.
+- **Shelter:** a position is *covered* if a solid block is above it (up to the wave height + 2). Every ~0.5 s the
+  mod computes the shelter of each covered player near a wave: all covered, passable cells connected to the
+  player (flood fill, max 4000 cells, radius 24). **Waves never enter that region**, even through an open door or
+  an open side; water already inside is removed the moment the player gets under cover. Sheltered players are
+  not hurt and not pushed. Unsheltered players take **6 damage once per wave** (custom death message) and are
+  swept along while the wave is moving.
+- Walls stop the wave anyway: solid blocks and existing water are never destroyed or replaced; solid blocks cast
+  a "shadow" at their height (a tall wave still rolls over low walls).
+- Waves only exist where chunks are loaded: from 200 blocks away they appear as they enter the loaded area.
+- `wave`: a single tsunami 2 blocks in front of you, rolling away in the direction you face (for tests/builds);
+  it also stops at its distance, floods and drains.
 - `stop`: stops every wave and removes its fluid.
 
-Tuning constants are at the top of `TsunamiCommands.java` (speed, spawn distance, overshoot, default size) and
-`TsunamiWave.java` (damage, wave profile, push strength). The wave is anchored to the Y of the player when it
-spawns and lives in memory only (cleaned up on normal server stop).
+### Performance (important)
+A 40x50 tsunami is ~35,000 fluid blocks and changes ~4,000 blocks per step; four of them are ~16,000 per step.
+To keep the server alive, block changes are queued and limited to `WaveManager.OPS_PER_TICK` (3000) per tick
+for all waves together: **if the budget runs out, the waves slow down instead of lagging the server**.
+Other measures: wave cells never spread or tick (`SquishyLiquidBlock`/`SquishyFlowingFluid`), light never
+changes (cells let light through like air), and only ~1 in 16 cells carries a 3D squishy model (`plain` state).
+Clients still have to rebuild a lot of chunk sections while the wave moves; use a smaller `width`/`height` if
+players with weak PCs lag. Tuning constants: `TsunamiCommands.java` (speed, defaults, overshoot),
+`TsunamiWave.java` (damage, push, shape, grow, hold and drain speed), `ShelterScan.java` (shelter size limits), `WaveManager.java` (budget).
+The wave is anchored to the Y of the player when it spawns (it can hover over deep valleys) and lives in memory
+only (cleaned up on normal server stop).
 
 ## Test in game
 `/setblock ~ ~ ~ squishytsunami:pink_squishy_tsunami`

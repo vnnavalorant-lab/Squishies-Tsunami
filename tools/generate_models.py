@@ -173,11 +173,14 @@ def main():
             model_names.append(f"{MODID}:block/{name}_p{i}")
         variants = {}
         for level in range(16):
+            # plain=false: the cell shows a random pose of the 3D squishy.
+            # plain=true: plain jelly (used for most tsunami wave cells), no model at all.
             if level in VISIBLE_LEVELS:
-                variants[f"level={level}"] = [{"model": m, "y": y} if y else {"model": m}
-                                              for m in model_names for y in (0, 90, 180, 270)]
+                variants[f"level={level},plain=false"] = [{"model": m, "y": y} if y else {"model": m}
+                                                          for m in model_names for y in (0, 90, 180, 270)]
             else:
-                variants[f"level={level}"] = {"model": f"{MODID}:block/{name}"}
+                variants[f"level={level},plain=false"] = {"model": f"{MODID}:block/{name}"}
+            variants[f"level={level},plain=true"] = {"model": f"{MODID}:block/{name}"}
         write_json(f"{STATES}/{name}.json", {"variants": variants})
 
 

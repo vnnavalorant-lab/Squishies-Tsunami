@@ -1,7 +1,10 @@
 package com.squishytsunami.wave;
 
 import com.squishytsunami.SquishyTsunamiMod;
+import com.squishytsunami.block.SquishyLiquidBlock;
 import com.squishytsunami.registry.SquishyFluid;
+import it.unimi.dsi.fastutil.longs.LongIterator;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -12,39 +15,55 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
 /**
- * A moving wall of squishy fluid. Every step the wave front advances one block: new fluid
- * source blocks are placed ahead and the tail is removed, so the wave rolls through the world
- * and then dissolves.
+ * A tsunami: a tall, steep wave that rolls across the world, floods the area around its destination
+ * and then drains away.
  *
- * - Curling profile: low front, tall crest, tapering tail, tapered edges.
- * - Obstacles cast a "shadow": solid blocks stop the wave behind them at that height
- *   (it still rolls over them if it is tall enough). Solid blocks are never destroyed.
- * - Players inside the wave take damage once per wave, unless sheltered (solid roof above).
+ * Shape (in the wave's own frame, per lateral column and height): a steep, slightly concave front face,
+ * a crest that curls forward over the front (a thin tongue with a hollow underneath), and a long sloping
+ * back. The front edge is a little ragged and the sides taper, so it does not look like a perfect wall.
+ *
+ * Phases: ADVANCE (rises out of the ground, then rolls toward the destination), HOLD (it stops and the
+ * area stays flooded for a moment), DRAIN (the water level drops from the top down, fast, as if drained).
+ *
+ * Cells are static (no fluid spreading). Block changes are queued and executed with a per-tick budget
+ * ({@link WaveManager#OPS_PER_TICK}), so a huge wave slows down instead of lagging the server.
+ * Obstacles cast a "shadow": a solid block stops the wave behind it at that height (it still rolls over
+ * if it is tall enough). Solid blocks and existing fluids are never destroyed.
+ * The wave never enters the shelter of a covered player (see {@link ShelterScan}), and players inside
+ * the wave take damage once per wave, unless sheltered.
  */
 public class TsunamiWave {
-    /** Height factor by distance behind the front (index 0 = front). */
-    private static final double[] PROFILE = {0.45, 0.85, 1.0, 0.8, 0.55};
     private static final double PUSH = 0.28;
     /** Damage dealt once per wave to each unsheltered player it hits (6.0 = 3 hearts). */
     private static final float DAMAGE = 6.0F;
+    /** Steps the wave takes to rise to full height after spawning. */
+    private static final int GROW_STEPS = 12;
+    /** Ticks the flood stays in place once the wave has reached its destination. */
+    private static final int HOLD_TICKS = 50;
+    /** Rows (horizontal layers, top first) drained per tick: the water level drops this fast. */
+    private static final int DRAIN_ROWS_PER_TICK = 2;
+    /** No neighbor updates, no shape updates: only tell the clients. */
+    private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
     private static final ResourceKey<DamageType> DAMAGE_TYPE = ResourceKey.create(Registries.DAMAGE_TYPE,
             new ResourceLocation(SquishyTsunamiMod.MODID, "squishy_tsunami"));
 
-    private record Cell(long pos, int i, int y, int s) {}
+    private record Op(long pos, int i, int y, int s) {}
+
+    private enum Phase { ADVANCE, HOLD, DRAIN, FINISH }
 
     private final ServerLevel level;
     private final BlockPos origin;
@@ -53,16 +72,32 @@ public class TsunamiWave {
     private final SquishyFluid fluid;
     private final int width;
     private final int height;
+    /** Slice index (distance from origin) where the wave stops: its destination. */
     private final int length;
     private final int ticksPerStep;
 
-    private int front = -1;
+    /** Wave position along the travel axis, in slices from the origin. */
+    private int p = -GROW_STEPS - 1;
     private int cooldown = 0;
+    private int effectTimer = 0;
+    private int stuck = 0;
+    private int phaseTimer = 0;
+    private int drainRow = 0;
+    private Phase phase = Phase.ADVANCE;
     private boolean done = false;
-    private final Set<Long> placed = new HashSet<>();
-    private final Set<UUID> hit = new HashSet<>();
+
+    private final double[] heightFactor;
+    private final int[] ragged;
+    /** Currently desired s-interval per (lateral, y); empty when lo > hi. */
+    private final int[][] lo;
+    private final int[][] hi;
     private final int[][] scanned;
     private final int[][] firstBlock;
+
+    private final ArrayDeque<Op> removeQ = new ArrayDeque<>();
+    private final ArrayDeque<Op> addQ = new ArrayDeque<>();
+    private final LongOpenHashSet placed = new LongOpenHashSet();
+    private final Set<UUID> hit = new HashSet<>();
 
     public TsunamiWave(ServerLevel level, BlockPos origin, Direction dir, SquishyFluid fluid,
                        int width, int height, int length, int ticksPerStep) {
@@ -75,9 +110,24 @@ public class TsunamiWave {
         this.height = height;
         this.length = length;
         this.ticksPerStep = Math.max(1, ticksPerStep);
+
+        this.heightFactor = new double[width];
+        this.ragged = new int[width];
+        for (int i = 0; i < width; i++) {
+            double u = (i - (width - 1) / 2.0) / (width / 2.0);
+            double edge = 1 - 0.75 * Math.pow(Math.abs(u), 4);
+            heightFactor[i] = edge * (0.94 + 0.04 * Math.sin(0.4 * i + 2) + 0.02 * Math.sin(1.3 * i));
+            ragged[i] = (int) Math.round(1.3 * Math.sin(0.55 * i) + 0.9 * Math.sin(1.7 * i + 1.1));
+        }
+        this.lo = new int[width][height];
+        this.hi = new int[width][height];
         this.scanned = new int[width][height];
         this.firstBlock = new int[width][height];
-        for (int[] row : firstBlock) Arrays.fill(row, Integer.MAX_VALUE);
+        for (int i = 0; i < width; i++) {
+            Arrays.fill(lo[i], 1); // empty interval
+            Arrays.fill(hi[i], 0);
+            Arrays.fill(firstBlock[i], Integer.MAX_VALUE);
+        }
     }
 
     public boolean isDone() {
@@ -88,38 +138,107 @@ public class TsunamiWave {
         return placed.contains(pos);
     }
 
+    public ServerLevel level() {
+        return level;
+    }
+
+    public int height() {
+        return height;
+    }
+
+    /** True if this wave could reach the entity (it is within the wave's travel corridor, roughly). */
+    public boolean mayAffect(Entity e) {
+        long reach = (long) length + 80;
+        return origin.distSqr(e.blockPosition()) <= reach * reach;
+    }
+
+    /** Removes this wave's blocks from the given cells (a shelter appeared there). */
+    public void evictAll(LongOpenHashSet cells) {
+        for (LongIterator it = cells.iterator(); it.hasNext(); ) {
+            long l = it.nextLong();
+            if (!placed.contains(l)) continue;
+            placed.remove(l);
+            BlockPos bp = BlockPos.of(l);
+            if (level.hasChunkAt(bp) && level.getBlockState(bp).is(fluid.block)) {
+                level.setBlock(bp, Blocks.AIR.defaultBlockState(), FLAGS);
+            }
+        }
+    }
+
+    public boolean hasPending() {
+        return !removeQ.isEmpty() || !addQ.isEmpty();
+    }
+
     private BlockPos pos(int slice, int lateral, int y) {
         return origin.offset(dir.getStepX() * slice + lat.getStepX() * lateral, y,
                 dir.getStepZ() * slice + lat.getStepZ() * lateral);
     }
 
-    private List<Cell> computeDesired(Set<Long> positions) {
-        List<Cell> out = new ArrayList<>();
-        for (int d = 0; d < PROFILE.length; d++) {
-            int s = front - d;
-            if (s < 0 || s >= length) continue;
-            for (int i = 0; i < width; i++) {
-                double u = (i - (width - 1) / 2.0) / (width / 2.0);
-                double edge = 1 - 0.55 * Math.pow(Math.abs(u), 3);
-                int h = Math.min(height, Math.max(1, (int) Math.round(height * PROFILE[d] * edge)));
-                for (int y = 0; y < h; y++) {
-                    long l = pos(s, i - width / 2, y).asLong();
-                    positions.add(l);
-                    out.add(new Cell(l, i, y, s));
+    // ------------------------------------------------------------------ shape
+
+    /** Moves the wave one slice and queues the block changes (only what actually changes). */
+    private void advance() {
+        p++;
+        double scale = Math.min(1.0, (double) (p + GROW_STEPS) / GROW_STEPS);
+
+        for (int i = 0; i < width; i++) {
+            int h = Math.max(0, Math.min(height, (int) Math.round(height * heightFactor[i] * scale)));
+            double k = Math.min(2.0, Math.max(0.12, h / 50.0));
+            for (int y = 0; y < height; y++) {
+                int nlo = 1;
+                int nhi = 0;
+                if (y < h) {
+                    double eta = y / (double) h;
+                    // front face: steep and concave, then the crest curls forward
+                    double fBase = eta <= 0.6 ? 4 - 9 * eta : -1.4 + 17 * Math.pow((eta - 0.6) / 0.4, 1.8);
+                    int front = (int) Math.round(fBase * k) + ragged[i];
+                    // back slope: thick at the bottom, thinner on top
+                    int back = Math.max(1, (int) Math.round((24 - 17 * Math.pow(eta, 0.7)) * k));
+                    nlo = p - back;
+                    nhi = p + front;
+                    if (eta > 0.72) { // the crest is a thin tongue, hollow underneath
+                        int lip = (int) Math.round((30 - 19 * (eta - 0.72) / 0.28) * k);
+                        nlo = Math.max(nlo, nhi - lip);
+                    }
+                    if (nhi < nlo) {
+                        nlo = 1;
+                        nhi = 0;
+                    }
+                }
+                diff(i, y, lo[i][y], hi[i][y], nlo, nhi);
+                lo[i][y] = nlo;
+                hi[i][y] = nhi;
+            }
+        }
+    }
+
+    private void diff(int i, int y, int olo, int ohi, int nlo, int nhi) {
+        boolean oldEmpty = olo > ohi;
+        boolean newEmpty = nlo > nhi;
+        if (!newEmpty) {
+            for (int s = nlo; s <= nhi; s++) {
+                if (oldEmpty || s < olo || s > ohi) {
+                    addQ.add(new Op(pos(s, i - width / 2, y).asLong(), i, y, s));
                 }
             }
         }
-        return out;
+        if (!oldEmpty) {
+            for (int s = olo; s <= ohi; s++) {
+                if (newEmpty || s < nlo || s > nhi) {
+                    removeQ.add(new Op(pos(s, i - width / 2, y).asLong(), i, y, s));
+                }
+            }
+        }
     }
 
     /** True if a solid block earlier on this (lateral, height) line blocks the wave at slice s. */
     private boolean shadowed(int i, int y, int s) {
         while (scanned[i][y] < s && firstBlock[i][y] == Integer.MAX_VALUE) {
             int k = scanned[i][y];
-            BlockPos p = pos(k, i - width / 2, y);
-            if (level.hasChunkAt(p)) {
-                BlockState st = level.getBlockState(p);
-                if (!st.getCollisionShape(level, p).isEmpty()) {
+            BlockPos bp = pos(k, i - width / 2, y);
+            if (level.hasChunkAt(bp)) {
+                BlockState st = level.getBlockState(bp);
+                if (!st.getCollisionShape(level, bp).isEmpty()) {
                     firstBlock[i][y] = k;
                 }
             }
@@ -128,64 +247,118 @@ public class TsunamiWave {
         return firstBlock[i][y] < s;
     }
 
+    /** About 1 in 16 cells shows the 3D squishy model; the rest is plain jelly. */
+    private static boolean showsSquishy(long pos) {
+        return ((pos * -7046029254386353131L) >>> 60) == 0;
+    }
+
+    // ------------------------------------------------------------- execution
+
+    /** Executes up to {@code budget} queued block changes. @return how many were consumed. */
+    public int process(int budget) {
+        int used = 0;
+        while (used < budget && !removeQ.isEmpty()) {
+            removeCell(removeQ.poll());
+            used++;
+        }
+        while (used < budget && !addQ.isEmpty()) {
+            addCell(addQ.poll());
+            used++;
+        }
+        return used;
+    }
+
+    private void removeCell(Op op) {
+        long l = op.pos();
+        if (!placed.contains(l)) return;
+        if (WaveManager.claimedByOther(l, this)) { // another wave still needs this block
+            placed.remove(l);
+            return;
+        }
+        BlockPos bp = BlockPos.of(l);
+        if (!level.hasChunkAt(bp)) return; // stays owned; cleaned up later
+        if (level.getBlockState(bp).is(fluid.block)) {
+            level.setBlock(bp, Blocks.AIR.defaultBlockState(), FLAGS);
+        }
+        placed.remove(l);
+    }
+
+    private void addCell(Op op) {
+        long l = op.pos();
+        if (placed.contains(l)) return;
+        BlockPos bp = BlockPos.of(l);
+        if (!level.hasChunkAt(bp)) return;
+        if (WaveManager.isProtected(l)) return; // the wave never enters a shelter
+        if (shadowed(op.i(), op.y(), op.s())) return;
+        BlockState cur = level.getBlockState(bp);
+        // Never replace water or other fluids (removing the wave later would leave a hole).
+        boolean free = cur.isAir() || cur.is(fluid.block)
+                || (cur.canBeReplaced() && cur.getFluidState().isEmpty());
+        if (!free) return;
+        placed.add(l); // own it BEFORE placing so the block knows it is a static wave cell
+        level.setBlock(bp, fluid.block.defaultBlockState().setValue(SquishyLiquidBlock.PLAIN, !showsSquishy(l)), FLAGS);
+    }
+
     public void tick() {
         if (done) return;
-        if (--cooldown > 0) return;
-        cooldown = ticksPerStep;
-        front++;
-
-        Set<Long> desiredPos = new HashSet<>();
-        List<Cell> cells = computeDesired(desiredPos);
-
-        // The wave dissolves: remove what it has left behind (only our fluid, only loaded chunks).
-        Iterator<Long> it = placed.iterator();
-        while (it.hasNext()) {
-            long l = it.next();
-            if (desiredPos.contains(l)) continue;
-            if (WaveManager.claimedByOther(l, this)) { // another wave still needs this block
-                it.remove();
-                continue;
-            }
-            BlockPos p = BlockPos.of(l);
-            if (!level.hasChunkAt(p)) continue; // retry on a later step
-            if (level.getBlockState(p).is(fluid.block)) {
-                level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
-            }
-            it.remove();
+        if (phase == Phase.ADVANCE && ++effectTimer >= 4) {
+            effectTimer = 0;
+            if (!placed.isEmpty()) affectEntities();
         }
+        if (hasPending()) return; // still building/draining the previous step: the wave waits
 
-        // Advance: place new fluid where there is room and no obstacle in the way.
-        for (Cell c : cells) {
-            if (placed.contains(c.pos())) continue;
-            BlockPos p = BlockPos.of(c.pos());
-            if (!level.hasChunkAt(p)) continue;
-            if (shadowed(c.i(), c.y(), c.s())) continue;
-            BlockState s = level.getBlockState(p);
-            if (s.isAir() || s.canBeReplaced() || s.is(fluid.block)) {
-                level.setBlock(p, fluid.block.defaultBlockState(), 3);
-                placed.add(c.pos());
+        switch (phase) {
+            case ADVANCE -> {
+                if (--cooldown > 0) return;
+                cooldown = ticksPerStep;
+                if (p >= length) { // destination reached: the area stays flooded for a moment
+                    phase = Phase.HOLD;
+                    phaseTimer = HOLD_TICKS;
+                    return;
+                }
+                advance();
             }
-        }
-
-        affectEntities();
-
-        boolean finished = front - (length - 1) >= PROFILE.length && placed.isEmpty();
-        if (finished || front > length + 200) { // safety timeout if some chunk never loads
-            clear();
+            case HOLD -> {
+                if (--phaseTimer <= 0) {
+                    phase = Phase.DRAIN;
+                    drainRow = height - 1;
+                }
+            }
+            case DRAIN -> {
+                // the water level drops from the top down, like a drain
+                for (int n = 0; n < DRAIN_ROWS_PER_TICK && drainRow >= 0; n++) {
+                    drainRowCells(drainRow--);
+                }
+                if (drainRow < 0) phase = Phase.FINISH;
+            }
+            case FINISH -> {
+                if (placed.isEmpty()) {
+                    done = true;
+                } else if (++stuck > 400) { // e.g. blocks left in a chunk that never loads
+                    clear();
+                }
+            }
         }
     }
 
+    /** Queues the removal of every block of one horizontal layer. */
+    private void drainRowCells(int y) {
+        for (int i = 0; i < width; i++) {
+            int olo = lo[i][y];
+            int ohi = hi[i][y];
+            for (int s = olo; s <= ohi; s++) {
+                removeQ.add(new Op(pos(s, i - width / 2, y).asLong(), i, y, s));
+            }
+            lo[i][y] = 1;
+            hi[i][y] = 0;
+        }
+    }
+
+    // ---------------------------------------------------------------- entities
+
     /** Sheltered = a solid block above the head, up to a bit over the wave height. */
     private boolean isSheltered(Entity e) {
-        BlockPos head = e.blockPosition().above(2);
-        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        for (int dy = 0; dy <= height + 1; dy++) {
-            m.set(head.getX(), head.getY() + dy, head.getZ());
-            if (!level.hasChunkAt(m)) break;
-            BlockState st = level.getBlockState(m);
-            if (!st.getCollisionShape(level, m).isEmpty()) return true;
-        }
-        return false;
+        return ShelterScan.covered(level, e.blockPosition(), height);
     }
 
     private DamageSource damageSource() {
@@ -198,11 +371,11 @@ public class TsunamiWave {
     }
 
     private void affectEntities() {
-        int tail = Math.max(front - PROFILE.length + 1, 0);
-        int head = Math.min(front, length - 1);
-        if (tail > head) return;
-        BlockPos a = pos(tail, -width / 2, 0);
-        BlockPos b = pos(head, width - width / 2, height);
+        double kmax = Math.min(2.0, Math.max(0.12, height / 50.0));
+        int backMax = (int) Math.ceil(24 * kmax) + 2;
+        int frontMax = (int) Math.ceil(16 * kmax) + 4;
+        BlockPos a = pos(p - backMax, -width / 2, 0);
+        BlockPos b = pos(p + frontMax, width - width / 2, height);
         AABB box = new AABB(a).minmax(new AABB(b)).inflate(0.5);
         List<Entity> entities = level.getEntitiesOfClass(Entity.class, box, e -> !e.isSpectator());
         for (Entity e : entities) {
@@ -222,11 +395,13 @@ public class TsunamiWave {
 
     /** Removes every block this wave still has in the world. */
     public void clear() {
-        for (long l : placed) {
+        addQ.clear();
+        removeQ.clear();
+        for (long l : placed.toLongArray()) {
             if (WaveManager.claimedByOther(l, this)) continue;
-            BlockPos p = BlockPos.of(l);
-            if (level.hasChunkAt(p) && level.getBlockState(p).is(fluid.block)) {
-                level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
+            BlockPos bp = BlockPos.of(l);
+            if (level.hasChunkAt(bp) && level.getBlockState(bp).is(fluid.block)) {
+                level.setBlock(bp, Blocks.AIR.defaultBlockState(), FLAGS);
             }
         }
         placed.clear();
