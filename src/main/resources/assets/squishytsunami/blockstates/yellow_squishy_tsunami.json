@@ -1,0 +1,1031 @@
+{
+ "variants": {
+  "level=0": [
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 270
+   }
+  ],
+  "level=1": [
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 270
+   }
+  ],
+  "level=2": [
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 270
+   }
+  ],
+  "level=3": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=4": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=5": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=6": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=7": {
+   "model": "squishytsunami:block/yellow_squishy_tsunami"
+  },
+  "level=8": [
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 270
+   }
+  ],
+  "level=9": [
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 270
+   }
+  ],
+  "level=10": [
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 270
+   }
+  ],
+  "level=11": [
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 270
+   }
+  ],
+  "level=12": [
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 270
+   }
+  ],
+  "level=13": [
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 270
+   }
+  ],
+  "level=14": [
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 270
+   }
+  ],
+  "level=15": [
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p0",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p1",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p2",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p3",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p4",
+    "y": 270
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5"
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 90
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 180
+   },
+   {
+    "model": "squishytsunami:block/yellow_squishy_tsunami_p5",
+    "y": 270
+   }
+  ]
+ }
+}

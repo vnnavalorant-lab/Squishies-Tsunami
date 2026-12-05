@@ -1,0 +1,87 @@
+{
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "t": "squishytsunami:block/squishy_butter",
+  "particle": "squishytsunami:block/yellow_still"
+ },
+ "elements": [
+  {
+   "from": [
+    2.0,
+    5.5,
+    7.5
+   ],
+   "to": [
+    11.0,
+    8.5,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t",
+     "uv": [
+      0,
+      3,
+      9,
+      6
+     ]
+    },
+    "south": {
+     "texture": "#t",
+     "uv": [
+      0,
+      3,
+      9,
+      6
+     ]
+    },
+    "east": {
+     "texture": "#t",
+     "uv": [
+      9,
+      0,
+      12,
+      3
+     ]
+    },
+    "west": {
+     "texture": "#t",
+     "uv": [
+      9,
+      0,
+      12,
+      3
+     ]
+    },
+    "up": {
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      9,
+      3
+     ]
+    },
+    "down": {
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      9,
+      3
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": -22.5
+   }
+  }
+ ]
+}

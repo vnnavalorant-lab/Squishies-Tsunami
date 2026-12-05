@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "squishytsunami:item/yellow_squishy_tsunami_bucket"
+  }
+}
