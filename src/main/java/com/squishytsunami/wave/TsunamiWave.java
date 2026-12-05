@@ -39,7 +39,7 @@ import java.util.UUID;
  * area stays flooded for a moment), DRAIN (the water level drops from the top down, fast, as if drained).
  *
  * Cells are static (no fluid spreading). Block changes are queued and executed with a per-tick budget
- * ({@link WaveManager#OPS_PER_TICK}), so a huge wave slows down instead of lagging the server.
+ * ({@link WaveManager#TIME_BUDGET_MS}), so a huge wave slows down instead of lagging the server.
  * Obstacles cast a "shadow": a solid block stops the wave behind it at that height (it still rolls over
  * if it is tall enough). Solid blocks and existing fluids are never destroyed.
  * The wave never enters the shelter of a covered player (see {@link ShelterScan}), and players inside
@@ -49,8 +49,8 @@ public class TsunamiWave {
     private static final double PUSH = 0.28;
     /** Damage dealt once per wave to each unsheltered player it hits (6.0 = 3 hearts). */
     private static final float DAMAGE = 6.0F;
-    /** Steps the wave takes to rise to full height after spawning. */
-    private static final int GROW_STEPS = 12;
+    /** Slices the wave travels while rising to full height after spawning. */
+    private static final int GROW_SLICES = 16;
     /** Ticks the flood stays in place once the wave has reached its destination. */
     private static final int HOLD_TICKS = 50;
     /** Rows (horizontal layers, top first) drained per tick: the water level drops this fast. */
@@ -75,9 +75,10 @@ public class TsunamiWave {
     /** Slice index (distance from origin) where the wave stops: its destination. */
     private final int length;
     private final int ticksPerStep;
+    private final int slicesPerStep;
 
     /** Wave position along the travel axis, in slices from the origin. */
-    private int p = -GROW_STEPS - 1;
+    private int p;
     private int cooldown = 0;
     private int effectTimer = 0;
     private int stuck = 0;
@@ -100,7 +101,7 @@ public class TsunamiWave {
     private final Set<UUID> hit = new HashSet<>();
 
     public TsunamiWave(ServerLevel level, BlockPos origin, Direction dir, SquishyFluid fluid,
-                       int width, int height, int length, int ticksPerStep) {
+                       int width, int height, int length, int ticksPerStep, int slicesPerStep) {
         this.level = level;
         this.origin = origin;
         this.dir = dir;
@@ -110,12 +111,14 @@ public class TsunamiWave {
         this.height = height;
         this.length = length;
         this.ticksPerStep = Math.max(1, ticksPerStep);
+        this.slicesPerStep = Math.max(1, slicesPerStep);
+        this.p = -GROW_SLICES - this.slicesPerStep;
 
         this.heightFactor = new double[width];
         this.ragged = new int[width];
         for (int i = 0; i < width; i++) {
             double u = (i - (width - 1) / 2.0) / (width / 2.0);
-            double edge = 1 - 0.75 * Math.pow(Math.abs(u), 4);
+            double edge = 1 - 0.95 * u * u; // lens: tall in the middle, low at the sides (fewer blocks)
             heightFactor[i] = edge * (0.94 + 0.04 * Math.sin(0.4 * i + 2) + 0.02 * Math.sin(1.3 * i));
             ragged[i] = (int) Math.round(1.3 * Math.sin(0.55 * i) + 0.9 * Math.sin(1.7 * i + 1.1));
         }
@@ -178,8 +181,8 @@ public class TsunamiWave {
 
     /** Moves the wave one slice and queues the block changes (only what actually changes). */
     private void advance() {
-        p++;
-        double scale = Math.min(1.0, (double) (p + GROW_STEPS) / GROW_STEPS);
+        p += slicesPerStep;
+        double scale = Math.min(1.0, (double) (p + GROW_SLICES) / GROW_SLICES);
 
         for (int i = 0; i < width; i++) {
             int h = Math.max(0, Math.min(height, (int) Math.round(height * heightFactor[i] * scale)));
@@ -247,9 +250,9 @@ public class TsunamiWave {
         return firstBlock[i][y] < s;
     }
 
-    /** About 1 in 16 cells shows the 3D squishy model; the rest is plain jelly. */
+    /** About 1 in 32 cells shows the 3D squishy model; the rest is plain jelly. */
     private static boolean showsSquishy(long pos) {
-        return ((pos * -7046029254386353131L) >>> 60) == 0;
+        return ((pos * -7046029254386353131L) >>> 59) == 0;
     }
 
     // ------------------------------------------------------------- execution
@@ -301,15 +304,18 @@ public class TsunamiWave {
 
     public void tick() {
         if (done) return;
-        if (phase == Phase.ADVANCE && ++effectTimer >= 4) {
-            effectTimer = 0;
-            if (!placed.isEmpty()) affectEntities();
+        if (phase == Phase.ADVANCE) {
+            if (cooldown > 0) cooldown--; // the step timer runs even while blocks are still being built
+            if (++effectTimer >= 4) {
+                effectTimer = 0;
+                if (!placed.isEmpty()) affectEntities();
+            }
         }
         if (hasPending()) return; // still building/draining the previous step: the wave waits
 
         switch (phase) {
             case ADVANCE -> {
-                if (--cooldown > 0) return;
+                if (cooldown > 0) return;
                 cooldown = ticksPerStep;
                 if (p >= length) { // destination reached: the area stays flooded for a moment
                     phase = Phase.HOLD;

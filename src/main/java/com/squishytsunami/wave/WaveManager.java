@@ -13,11 +13,16 @@ import java.util.UUID;
 
 public class WaveManager {
     /**
-     * Max block changes per server tick, shared by all waves. A 50-block-tall wave changes thousands
-     * of blocks per step; when the budget runs out the waves simply slow down instead of lagging the
-     * server. Raise it on a strong server, lower it if ticks get slow.
+     * Max milliseconds per server tick spent changing wave blocks (all waves together). When the budget is
+     * used up the waves simply slow down instead of lagging the server, so the speed adapts to the machine.
+     * Raise it on a strong server, lower it if ticks get slow.
      */
-    public static final int OPS_PER_TICK = 3000;
+    public static final int TIME_BUDGET_MS = 12;
+    /** Hard cap of block changes per tick, whatever the time budget says. */
+    public static final int MAX_OPS_PER_TICK = 6000;
+    /** Block changes done per wave before the next wave gets its turn (keeps all waves in step). */
+    private static final int OPS_SLICE = 64;
+
     /** How often (ticks) the shelter of every player near a wave is recomputed. */
     private static final int SHELTER_INTERVAL = 10;
 
@@ -41,17 +46,22 @@ public class WaveManager {
         }
         for (TsunamiWave w : WAVES) w.tick();
 
-        int budget = OPS_PER_TICK;
+        long deadline = System.nanoTime() + TIME_BUDGET_MS * 1_000_000L;
+        int budget = MAX_OPS_PER_TICK;
+        boolean out = false;
         boolean progress = true;
-        while (budget > 0 && progress) {
+        while (!out && progress) {
             progress = false;
             for (TsunamiWave w : WAVES) {
-                if (budget <= 0) break;
                 if (w.isDone() || !w.hasPending()) continue;
-                int used = w.process(Math.min(budget, 250)); // round-robin so every wave advances
+                int used = w.process(Math.min(budget, OPS_SLICE));
                 if (used > 0) {
                     budget -= used;
                     progress = true;
+                }
+                if (budget <= 0 || System.nanoTime() > deadline) {
+                    out = true;
+                    break;
                 }
             }
         }

@@ -61,16 +61,26 @@ Minecraft 1.20.1, Fabric Loader >= 0.15, Fabric API (0.92.2+1.20.1 or newer for 
 - `stop`: stops every wave and removes its fluid.
 
 ### Performance (important)
-A 40x50 tsunami is ~35,000 fluid blocks and changes ~4,000 blocks per step; four of them are ~16,000 per step.
-To keep the server alive, block changes are queued and limited to `WaveManager.OPS_PER_TICK` (3000) per tick
-for all waves together: **if the budget runs out, the waves slow down instead of lagging the server**.
-Other measures: wave cells never spread or tick (`SquishyLiquidBlock`/`SquishyFlowingFluid`), light never
-changes (cells let light through like air), and only ~1 in 16 cells carries a 3D squishy model (`plain` state).
-Clients still have to rebuild a lot of chunk sections while the wave moves; use a smaller `width`/`height` if
-players with weak PCs lag. Tuning constants: `TsunamiCommands.java` (speed, defaults, overshoot),
-`TsunamiWave.java` (damage, push, shape, grow, hold and drain speed), `ShelterScan.java` (shelter size limits), `WaveManager.java` (budget).
-The wave is anchored to the Y of the player when it spawns (it can hover over deep valleys) and lives in memory
-only (cleaned up on normal server stop).
+The cost of a wave is proportional to the area of its silhouette (width x height) times its length of travel:
+every block of that area is placed once at the front and removed once at the back. This version cuts it down:
+- **Smaller silhouette:** default width 40 -> 28 and a lens-shaped outline (tall in the middle, low at the
+  sides): about **44% fewer blocks moved** per trip and about half the blocks to drain (12,000 cells per wave).
+- **Time budget instead of a block count:** all waves together may spend at most `WaveManager.TIME_BUDGET_MS`
+  (12 ms) per tick changing blocks (cap `MAX_OPS_PER_TICK` = 6000). If the machine is too slow the waves slow
+  down instead of lagging the server, so the speed adapts to the hardware.
+- **Faster without more lag:** the step timer now runs while blocks are being built (before, build time and
+  waiting time added up and the wave really moved at ~2.4 blocks/s). The wave jumps 2 blocks every 5 ticks
+  (`SLICES_PER_STEP`, `TICKS_PER_STEP` in `TsunamiCommands.java`) = 8 blocks/s, and clients rebuild half as many
+  chunk updates per second as when moving 1 block at a time.
+- **Fewer models:** only ~1 in 32 wave cells carries a 3D squishy (`plain` state), the rest is plain jelly that
+  is not even sent to the model renderer.
+- Wave cells never spread or tick, and light never changes (cells let light through like air).
+
+If it is still too heavy: lower the `width` argument (cost is proportional to it), lower `TIME_BUDGET_MS`, or
+reduce the speed. If you want it faster and the server is strong: raise `TIME_BUDGET_MS` and the speed.
+Other tuning constants: `TsunamiWave.java` (damage, push, shape, grow, hold and drain speed), `ShelterScan.java`
+(shelter size limits). The wave is anchored to the Y of the player when it spawns (it can hover over deep
+valleys) and lives in memory only (cleaned up on normal server stop).
 
 ## Test in game
 `/setblock ~ ~ ~ squishytsunami:pink_squishy_tsunami`

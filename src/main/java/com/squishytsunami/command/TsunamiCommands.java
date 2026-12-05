@@ -38,14 +38,19 @@ import java.util.List;
  *     Stops all waves and removes their fluid.
  */
 public class TsunamiCommands {
-    /** Ticks per block the wave advances (4 = 5 blocks/second, so ~40 s from 200 blocks away). */
-    private static final int TICKS_PER_STEP = 4;
+    /**
+     * The wave moves SLICES_PER_STEP blocks every TICKS_PER_STEP ticks: 2 blocks / 5 ticks = 8 blocks/second
+     * (~25 s from 200 blocks away). Jumping 2 blocks at a time halves the number of chunk updates the
+     * clients have to rebuild per second compared to moving 1 block at a time at the same speed.
+     */
+    private static final int TICKS_PER_STEP = 5;
+    private static final int SLICES_PER_STEP = 2;
     /** Default distance from the player at which the 4 waves are born. */
     private static final int SPAWN_DISTANCE = 200;
     /** The waves stop this many blocks past the player: the area around the player gets flooded. */
     private static final int OVERSHOOT = 8;
     /** Default wave width (blocks along the wave front). Cost grows with width x height. */
-    private static final int DEFAULT_WIDTH = 40;
+    private static final int DEFAULT_WIDTH = 28;
     private static final int DEFAULT_HEIGHT = 50;
 
     private static final SuggestionProvider<CommandSourceStack> COLORS =
@@ -127,7 +132,7 @@ public class TsunamiCommands {
             for (Direction from : Direction.Plane.HORIZONTAL) {
                 BlockPos origin = base.relative(from, distance);
                 WaveManager.add(new TsunamiWave(level, origin, from.getOpposite(), f, width, height,
-                        distance + OVERSHOOT, TICKS_PER_STEP));
+                        distance + OVERSHOOT, TICKS_PER_STEP, SLICES_PER_STEP));
             }
             player.displayClientMessage(Component.literal("A squishy tsunami is coming from all sides! Find shelter!"), true);
             count++;
@@ -144,7 +149,7 @@ public class TsunamiCommands {
         CommandSourceStack src = ctx.getSource();
         Direction dir = Direction.fromYRot(src.getRotation().y);
         BlockPos origin = BlockPos.containing(src.getPosition()).relative(dir, 2);
-        WaveManager.add(new TsunamiWave(src.getLevel(), origin, dir, f, width, height, distance, TICKS_PER_STEP));
+        WaveManager.add(new TsunamiWave(src.getLevel(), origin, dir, f, width, height, distance, TICKS_PER_STEP, SLICES_PER_STEP));
         src.sendSuccess(() -> Component.literal("A " + f.key + " squishy tsunami rolls " + dir.getName() + "!"), true);
         return 1;
     }
